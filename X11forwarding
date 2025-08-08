@@ -1,0 +1,46 @@
+# How to setup X11 forwarding with Windows Client and Ubunut server.
+## Settings on Windows
+- install vcXsrv
+Start XLaunch and choose multiple window, Display number set to 0, -> Start no client -> Disable Access Control.
+- Set .ssh/config
+add below in the section:
+```
+  ForwardX11 yes
+  ForwardX11Trusted yes
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+```
+
+## Settings on Ubunut 
+```
+udo apt update
+sudo apt install -y xauth x11-apps openssh-server
+sudo vim /etc/ssh/sshd_config
+```
+
+add below:
+```
+AllowTcpForwarding yes
+X11Forwarding yes
+X11DisplayOffset 10
+X11UseLocalhost yes
+```
+
+## Back to Windows
+in powershell:
+```
+$env:DISPLAY = "localhost:0.0"
+ssh -vvY nuc2-cs
+```
+
+then in the terminal, try
+```
+xclock
+```
+
+You should see the clock GUI shown on your Windows, and then you do not need verbose info. just exit the terminal and 
+```
+ssh -Y nuc2-cs
+```
+
+
