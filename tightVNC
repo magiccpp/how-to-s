@@ -1,0 +1,39 @@
+# How to setup tightVNC
+
+## Under Ubuntu 24.04
+```
+sudo apt update
+sudo apt install xfce4 xfce4-goodies dbus-x11 x11-xserver-utils
+vncpasswd
+```
+
+```
+nano ~/.vnc/xstartup
+```
+
+```
+#!/bin/sh
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+export XDG_SESSION_TYPE=x11
+export DESKTOP_SESSION=xfce
+xrdb -merge "$HOME/.Xresources" 2>/dev/null
+exec startxfce4
+```
+
+```
+chmod +x ~/.vnc/xstartup
+```
+
+Start VNC server as below:
+```
+vncserver :1 -localhost no -geometry 1920x1080 -depth 24 -xstartup "$HOME/.vnc/xstartup"
+```
+
+## On Windows
+install tightvnc:
+https://tigervnc.org 
+
+## Then input <ip>:5901
+
+
